@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>새마산고시텔</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --surface-muted: #f0f2f6;
+      --text: #141b29;
+      --text-secondary: #526075;
+      --border: #e3e7ef;
+      --primary: #1a2c4e;
+      --primary-hover: #243b67;
+      --primary-contrast: #ffffff;
+      --accent: #a6823c;
+      --accent-soft: rgba(166, 130, 60, 0.12);
+      --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.06);
+      --shadow-md: 0 8px 24px rgba(16, 24, 40, 0.08);
+      --radius: 14px;
+      --max-w: 1040px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f141e;
+        --surface: #171e2c;
+        --surface-muted: #1e2738;
+        --text: #f1f5f9;
+        --text-secondary: #9aa7bd;
+        --border: #273247;
+        --primary: #3b5998;
+        --primary-hover: #4b6cb3;
+        --primary-contrast: #ffffff;
+        --accent: #d4af63;
+        --accent-soft: rgba(212, 175, 99, 0.14);
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      line-height: 1.6;
+      padding-bottom: calc(76px + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+    }
+
+    .nav {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .nav a:hover {
+      color: var(--text);
+    }
+
+    @media (min-width: 768px) {
+      .nav {
+        display: flex;
+      }
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: var(--primary-contrast);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .header-cta:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 32px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 56px 0 48px;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 820px) {
+      .hero-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 40px;
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 4vw, 2.35rem);
+      line-height: 1.28;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      margin-bottom: 24px;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-contrast);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-muted);
+    }
+
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-point {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hero-point svg {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .hero-media {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      aspect-ratio: 4 / 3;
+      background: var(--surface-muted);
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-caption {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Sections */
+    .section {
+      padding: 44px 0;
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding: 64px 0;
+      }
+    }
+
+    .section-head {
+      margin-bottom: 24px;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.3rem, 3vw, 1.7rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .section-sub {
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+      margin-top: 6px;
+    }
+
+    /* Feature Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .feature-icon {
+        color: var(--accent);
+      }
+    }
+
+    .feature-card h3 {
+      font-size: 1.03rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: -0.015em;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Info Strip */
+    .info-panel {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .info-panel {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+    }
+
+    .info-item-label {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 3px;
+    }
+
+    .info-item-val {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    /* Gallery */
+    .gallery-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+      min-width: 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: var(--primary-contrast);
+      border-color: var(--primary);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+    }
+
+    .gallery-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .gallery-card.hidden {
+      display: none;
+    }
+
+    .gallery-thumb {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--surface-muted);
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-cap {
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .gallery-sub {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      font-weight: 400;
+    }
+
+    /* Location & Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 20px;
+      }
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contact-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .contact-label {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .contact-value {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .contact-value a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .contact-value a {
+        color: var(--accent);
+      }
+    }
+
+    .cta-box {
+      background: var(--primary);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .cta-box h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .cta-box p {
+      font-size: 0.9rem;
+      opacity: 0.88;
+      line-height: 1.55;
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: #141b29;
+      width: 100%;
+    }
+
+    .btn-white:hover {
+      background: #f1f5f9;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 26px 0 36px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Mobile Bottom Bar */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: color-mix(in srgb, var(--surface) 95%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-bar {
+        display: none;
+      }
+    }
+
+    .mobile-bar .btn {
+      padding: 11px 12px;
+      font-size: 0.88rem;
+    }
+
+    /* Lightbox Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(10, 15, 26, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-inner {
+      max-width: 780px;
+      width: 100%;
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-inner img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      background: #0b0f17;
+    }
+
+    .modal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      background: var(--surface-muted);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">새</span>
+        <span>새마산고시텔</span>
+      </a>
+      <nav class="nav" aria-label="주 메뉴">
+        <a href="#features">시설안내</a>
+        <a href="#gallery">시설둘러보기</a>
+        <a href="#location">오시는길</a>
+        <a href="#location">입실문의</a>
+      </nav>
+      <a href="tel:010-8345-7878" class="header-cta">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        입실 문의
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">창원시 마산합포구 · 마산 어시장 인근</span>
+          <h1>전 호실 개별 화장실,<br />조용하고 안전한 호텔식 원룸텔</h1>
+          <p class="hero-desc">
+            직장인, 학생, 단기·장기 거주자 모두 편하게 지내실 수 있도록
+            깨끗한 공용 주방과 24시간 CCTV 보안 시설을 체계적으로 관리하고 있습니다.
+          </p>
+          <div class="hero-actions">
+            <a href="tel:010-8345-7878" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              010-8345-7878 전화 상담
+            </a>
+            <a href="#gallery" class="btn btn-outline">시설 사진 보기</a>
+          </div>
+          <div class="hero-points">
+            <span class="hero-point">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              전 호실 개별 화장실
+            </span>
+            <span class="hero-point">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              광랜 · IPTV · WiFi
+            </span>
+            <span class="hero-point">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              24시간 CCTV · 화재감지
+            </span>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="images/front.jpg" alt="새마산고시텔 안내 데스크" />
+          <div class="hero-caption">안내 데스크 · 24시간 CCTV 모니터링</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">FACILITIES</div>
+          <h2 class="section-title">안심하고 지낼 수 있는 주거 환경</h2>
+          <p class="section-sub">프라이버시와 안전, 생활 편의까지 기본에 충실하게 갖췄습니다.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <h3>전 호실 개별 화장실 &amp; 도어락</h3>
+            <p>모든 객실에 개별 화장실이 완비되어 있어 프라이빗하게 생활하실 수 있으며, 각 호실 디지털 도어락으로 출입 보안을 강화했습니다.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>24시간 CCTV &amp; 소방 안전 설비</h3>
+            <p>복도와 안내 데스크 곳곳에 CCTV가 상시 가동 중이며, 화재경보기와 비상벨 등 안전 설비를 꼼꼼히 갖추고 관리합니다.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+            </div>
+            <h3>깔끔한 공용 주방 &amp; 정수기</h3>
+            <p>싱크대 2곳, 인덕션, 전자레인지, 전기밥솥 2대, 대형 공용 냉장고, 쿠쿠 냉온정수기 2대와 주방 에어컨까지 쾌적하게 이용하실 수 있습니다.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>광랜 · WiFi · IPTV &amp; 이용 수칙</h3>
+            <p>초고속 인터넷과 무료 VOD를 지원하며, 조용한 공동생활을 위해 주방·세탁기 이용 시간(06:00~22:00)을 함께 지켜 운영합니다.</p>
+          </article>
+        </div>
+
+        <div class="info-panel">
+          <div>
+            <div class="info-item-label">객실 형태</div>
+            <div class="info-item-val">호텔식 원룸 (전 호실 개별 화장실)</div>
+          </div>
+          <div>
+            <div class="info-item-label">주방·세탁기 이용 시간</div>
+            <div class="info-item-val">매일 06:00 ~ 22:00</div>
+          </div>
+          <div>
+            <div class="info-item-label">인터넷 환경</div>
+            <div class="info-item-val">광랜 · WiFi · IPTV</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section gallery-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">GALLERY</div>
+          <h2 class="section-title">시설 둘러보기</h2>
+          <p class="section-sub">사진을 누르면 크게 보실 수 있습니다.</p>
+        </div>
+
+        <div class="filter-row" role="tablist" aria-label="사진 분류">
+          <button class="filter-btn active" data-filter="all">전체 (7)</button>
+          <button class="filter-btn" data-filter="front">안내·로고</button>
+          <button class="filter-btn" data-filter="hallway">복도·보안</button>
+          <button class="filter-btn" data-filter="kitchen">공용주방·편의</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <div class="gallery-card" data-cat="front" data-title="새마산고시텔 안내 데스크">
+            <div class="gallery-thumb"><img src="images/front.jpg" alt="안내 데스크" /></div>
+            <div class="gallery-cap">안내 데스크<div class="gallery-sub">상주 관리 · CCTV 모니터</div></div>
+          </div>
+          <div class="gallery-card" data-cat="hallway" data-title="깔끔한 복도 및 디지털 도어락">
+            <div class="gallery-thumb"><img src="images/hallway1.jpg" alt="복도 전경 1" /></div>
+            <div class="gallery-cap">복도 전경<div class="gallery-sub">개별 디지털 도어락 · 천장 CCTV</div></div>
+          </div>
+          <div class="gallery-card" data-cat="hallway" data-title="화재경보기 및 안전 복도">
+            <div class="gallery-thumb"><img src="images/hallway2.jpg" alt="복도 전경 2" /></div>
+            <div class="gallery-cap">소방 안전 설비<div class="gallery-sub">화재경보기 · 비상벨 완비</div></div>
+          </div>
+          <div class="gallery-card" data-cat="kitchen" data-title="화이트 톤 공용 주방">
+            <div class="gallery-thumb"><img src="images/kitchen.jpg" alt="공용 주방" /></div>
+            <div class="gallery-cap">공용 주방<div class="gallery-sub">싱크대 2곳 · 인덕션 · 밥솥 2대</div></div>
+          </div>
+          <div class="gallery-card" data-cat="kitchen" data-title="공용 냉장고 및 정수기">
+            <div class="gallery-thumb"><img src="images/fridge_water.jpg" alt="공용 냉장고와 정수기" /></div>
+            <div class="gallery-cap">냉장고 &amp; 에어컨<div class="gallery-sub">대형 공용 냉장고 · 냉난방</div></div>
+          </div>
+          <div class="gallery-card" data-cat="kitchen" data-title="쿠쿠 냉온정수기 2대">
+            <div class="gallery-thumb"><img src="images/water_closeup.jpg" alt="쿠쿠 냉온정수기" /></div>
+            <div class="gallery-cap">쿠쿠 냉온정수기<div class="gallery-sub">정수기 2대 상시 관리</div></div>
+          </div>
+          <div class="gallery-card" data-cat="front" data-title="새마산고시텔 로고">
+            <div class="gallery-thumb"><img src="images/logo.jpg" alt="새마산고시텔 로고" /></div>
+            <div class="gallery-cap">새마산고시텔<div class="gallery-sub">제일상가 4~5층</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="location" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">LOCATION &amp; CONTACT</div>
+          <h2 class="section-title">오시는 길 및 입실 문의</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3 style="font-size: 1.08rem; font-weight: 700;">새마산고시텔 안내</h3>
+            <div class="contact-list">
+              <div class="contact-row">
+                <span class="contact-label">주소</span>
+                <span class="contact-value">경남 창원시 마산합포구 합포로 29 (남성동 179-1, 제일상가 4층~5층)</span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">휴대폰 상담</span>
+                <span class="contact-value"><a href="tel:010-8345-7878">010-8345-7878</a></span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">일반 전화</span>
+                <span class="contact-value"><a href="tel:055-241-3344">055-241-3344</a></span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">대표</span>
+                <span class="contact-value">전수연</span>
+              </div>
+            </div>
+            <div style="margin-top: 16px;">
+              <a class="btn btn-outline" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EC%B0%BD%EC%9B%90%EC%8B%9C%20%EB%A7%88%EC%82%B0%ED%95%A9%ED%8F%AC%EA%B5%AC%20%ED%95%A9%ED%8F%AC%EB%A1%9C%2029">
+                네이버 지도에서 위치 보기
+              </a>
+            </div>
+          </div>
+
+          <div class="cta-box">
+            <div>
+              <h3>방문 상담 및 빈 방 문의</h3>
+              <p>입실료, 단기·장기 거주 조건, 현재 가능한 호실 안내까지 전화로 빠르고 친절하게 상담해 드립니다.</p>
+            </div>
+            <div style="display: grid; gap: 10px;">
+              <a href="tel:010-8345-7878" class="btn btn-white">010-8345-7878 전화하기</a>
+              <a href="tel:055-241-3344" class="btn btn-outline" style="background: transparent; color: #fff; border-color: rgba(255,255,255,0.35);">055-241-3344 전화하기</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <strong>새마산고시텔</strong>
+      <span>소재지: 경남 창원시 마산합포구 합포로 29 (남성동 179-1, 제일상가 4층~5층) · 대표: 전수연 · 상담전화: 010-8345-7878</span>
+      <span>© 새마산고시텔. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="tel:010-8345-7878" class="btn btn-primary">전화 상담</a>
+    <a href="https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EC%B0%BD%EC%9B%90%EC%8B%9C%20%EB%A7%88%EC%82%B0%ED%95%A9%ED%8F%AC%EA%B5%AC%20%ED%95%A9%ED%8F%AC%EB%A1%9C%2029" target="_blank" rel="noopener" class="btn btn-outline">네이버 지도</a>
+  </div>
+
+  <div class="modal" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+    <div class="modal-inner">
+      <img id="modalImg" src="" alt="" />
+      <div class="modal-bar">
+        <span class="modal-title" id="modalTitle"></span>
+        <button class="modal-close" id="modalClose">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.gallery-card');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.filter;
+        cards.forEach((card) => {
+          const match = target === 'all' || card.dataset.cat === target;
+          card.classList.toggle('hidden', !match);
+        });
+      });
+    });
+
+    const modal = document.getElementById('lightbox');
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalClose = document.getElementById('modalClose');
+
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const img = card.querySelector('img');
+        modalImg.src = img.src;
+        modalImg.alt = img.alt;
+        modalTitle.textContent = card.dataset.title || '';
+        modal.classList.add('open');
+      });
+    });
+
+    modalClose.addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
