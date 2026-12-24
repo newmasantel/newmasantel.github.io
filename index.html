@@ -157,16 +157,12 @@
     }
 
     .brand-mark {
-      width: 28px;
-      height: 28px;
+      width: 32px;
+      height: 32px;
       border-radius: 8px;
-      background: var(--primary);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 0.85rem;
-      font-weight: 700;
-      border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+      object-fit: cover;
+      display: block;
+      flex-shrink: 0;
     }
 
     .nav {
@@ -799,7 +795,7 @@
   <header class="header">
     <div class="container header-inner">
       <a href="#top" class="brand">
-        <span class="brand-mark">새</span>
+        <img class="brand-mark" src="/favicon-192x192.png" alt="새마산고시텔 로고" width="32" height="32" />
         <span>새마산고시텔</span>
       </a>
       <nav class="nav" aria-label="주 메뉴">
