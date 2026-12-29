@@ -538,6 +538,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
     }
 
     .gallery-cap {
@@ -919,13 +920,34 @@
         </div>
 
         <div class="filter-row" role="tablist" aria-label="사진 분류">
-          <button class="filter-btn active" data-filter="all">전체 (7)</button>
+          <button class="filter-btn active" data-filter="all">전체 (13)</button>
+          <button class="filter-btn" data-filter="room">객실</button>
           <button class="filter-btn" data-filter="front">안내·로고</button>
           <button class="filter-btn" data-filter="hallway">복도·보안</button>
           <button class="filter-btn" data-filter="kitchen">공용주방·편의</button>
         </div>
 
         <div class="gallery-grid" id="galleryGrid">
+          <div class="gallery-card" data-cat="room" data-title="개별 객실 내부">
+            <div class="gallery-thumb"><img src="images/room1.jpg" alt="새마산고시텔 객실 내부" /></div>
+            <div class="gallery-cap">객실 내부<div class="gallery-sub">침대 · 창문 · 에어컨 · 미니 냉장고</div></div>
+          </div>
+          <div class="gallery-card" data-cat="room" data-title="객실 책상 및 개별 화장실">
+            <div class="gallery-thumb"><img src="images/room2.jpg" alt="새마산고시텔 객실 책상과 개별 화장실" /></div>
+            <div class="gallery-cap">책상 &amp; 개별 화장실<div class="gallery-sub">TV 모니터 · 상부 선반 · 전용 욕실</div></div>
+          </div>
+          <div class="gallery-card" data-cat="front" data-title="새마산고시텔 로비 입구">
+            <div class="gallery-thumb"><img src="images/lobby.jpg" alt="새마산고시텔 로비 입구" /></div>
+            <div class="gallery-cap">로비 · 출입구<div class="gallery-sub">대리석 로비 · 보안 출입문</div></div>
+          </div>
+          <div class="gallery-card" data-cat="hallway" data-title="객실 복도 및 도어락">
+            <div class="gallery-thumb"><img src="images/hallway3.jpg" alt="새마산고시텔 복도 전경" /></div>
+            <div class="gallery-cap">층별 복도<div class="gallery-sub">디지털 도어락 · CCTV · 비상구</div></div>
+          </div>
+          <div class="gallery-card" data-cat="hallway" data-title="복도 안전 및 이용 안내">
+            <div class="gallery-thumb"><img src="images/hallway4.jpg" alt="새마산고시텔 복도 안전 설비" style="object-position: center 60%;" /></div>
+            <div class="gallery-cap">안전 설비 · 이용 안내<div class="gallery-sub">소화기 · 피난안내도 · 세탁실 안내</div></div>
+          </div>
           <div class="gallery-card" data-cat="front" data-title="새마산고시텔 안내 데스크">
             <div class="gallery-thumb"><img src="images/front.jpg" alt="안내 데스크" /></div>
             <div class="gallery-cap">안내 데스크<div class="gallery-sub">상주 관리 · CCTV 모니터</div></div>
@@ -949,6 +971,10 @@
           <div class="gallery-card" data-cat="kitchen" data-title="쿠쿠 냉온정수기 2대">
             <div class="gallery-thumb"><img src="images/water_closeup.jpg" alt="쿠쿠 냉온정수기" /></div>
             <div class="gallery-cap">쿠쿠 냉온정수기<div class="gallery-sub">정수기 2대 상시 관리</div></div>
+          </div>
+          <div class="gallery-card" data-cat="kitchen" data-title="공용 세탁기 및 정수기">
+            <div class="gallery-thumb"><img src="images/laundry.jpg" alt="새마산고시텔 공용 세탁기 2대와 정수기" style="object-position: left center;" /></div>
+            <div class="gallery-cap">공용 세탁실<div class="gallery-sub">세탁기 2대 · 쿠쿠 냉온정수기</div></div>
           </div>
           <div class="gallery-card" data-cat="front" data-title="새마산고시텔 로고">
             <div class="gallery-thumb"><img src="images/logo.jpg" alt="새마산고시텔 로고" /></div>
